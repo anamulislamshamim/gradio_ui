@@ -47,5 +47,7 @@ iface = gr.ChatInterface(
 # Gradio's Blocks/Interface object has an 'app' property which is the ASGI application.
 gradio_asgi_app = iface.app
 
-if __name__ == "__main__":
-    iface.launch(server_name="127.0.0.1", server_port=7860)
+iface.launch(
+    server_name="0.0.0.0",       # bind to all interfaces
+    server_port=int(os.environ.get("PORT", 7860))  # use Render assigned port
+)
